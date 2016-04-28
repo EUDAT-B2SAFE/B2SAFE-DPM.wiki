@@ -54,5 +54,5 @@ Configuration
 Quick start
 ---------------
 
-### [Known limits]
-### [License]
+### Known limits
+### License
