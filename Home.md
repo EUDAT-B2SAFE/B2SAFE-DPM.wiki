@@ -30,18 +30,18 @@ For the client (DPM agent), follow the next steps:
     ```
 ##### DEB
 
-- create package:
+- create package:  
     ```
     $ ./create_deb_package.sh
     ```
-- login as root or use sudo to install package:
+- login as root or use sudo to install package:  
     ```
-    $ sudo dpkg -i  /home/irods/debbuild/irods-eudat-b2safe_3.0-0.deb
-    Selecting previously unselected package irods-eudat-b2safe.
+    $ sudo dpkg -i  /home/irods/debbuild/irods-eudat-b2safe-dpm-client_1.0-0.deb  
+    Selecting previously unselected package irods-eudat-b2safe-dpm-client.
     (Reading database ... .... files and directories currently installed.)
     Preparing to unpack .../irods-eudat-b2safe-dpm-client_1.0-0.deb ...
     Unpacking irods-eudat-b2safe-dpm-client (1.0-0) ...
     Setting up irods-eudat-b2safe-dpm-client (1.0-0) ...
-    ```
+    ```  
 
 The package DPM client has been installed in /opt/eudat/b2safe-dpm-client.
