@@ -45,3 +45,14 @@ For the client (DPM agent), follow the next steps:
     ```  
 
 The package DPM client has been installed in /opt/eudat/b2safe-dpm-client.
+
+---------------
+Configuration
+---------------
+
+---------------
+Quick start
+---------------
+
+### [Known limits]
+### [License]
