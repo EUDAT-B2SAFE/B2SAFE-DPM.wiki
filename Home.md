@@ -1,12 +1,12 @@
 # B2SAFE-DPM wiki
-The Data Policy Manager (DPM) tool is a software developed within the EUDAT project.
+The Data Policy Manager (DPM) tool is a software developed within the [EUDAT project](https://eudat.eu/).
 
-The DPM consists of a web interface for creating and managing the policies. The policies are defined in an [abstract language](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/schema). Client scripts exist that allow users to download the policies and transform them into [executable workflows](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Workflows).
+The DPM consists of a web interface for creating and managing the policies. The policies are defined in an [abstract language](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/schema). Client scripts exist that allow users to download the policies and transform them into [executable workflows](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Workflows). Currently the available client is an bridge with the [B2SAFE service](https://eudat.eu/services/b2safe). The service provides a RESTful API to download policies. You can upload a log history of the execution of your policy for audit purposes later.
 
 ---------------
 Deployment
 ---------------
-For the Web portal see [this readme](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/web/README.md) file.
+For the Web portal see [this readme][1] file.
 For the client (DPM agent), follow the next steps:
 - clone the b2safe project as any user, NOT root.  
     ```
@@ -24,7 +24,7 @@ For the client (DPM agent), follow the next steps:
     ```
 - login as root and install package:
     ```
-    $ rpm -ivh /home/irods/rpmbuild/RPMS/noarch/irods-eudat-b2safe-3.0-0.noarch.rpm
+    $ rpm -ivh /home/irods/rpmbuild/RPMS/noarch/irods-eudat-b2safe-dpm-client_1.0-0.noarch.rpm
      Preparing...                        ########################################### [100%]
      1:irods-eudat-b2safe-dpm-client     ########################################### [100%]
     ```
@@ -49,10 +49,15 @@ The package DPM client has been installed in /opt/eudat/b2safe-dpm-client.
 ---------------
 Configuration
 ---------------
+Web server: look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/web#deploying-the-dpm).  
+Client: look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/client/README.md#configuration).  
 
 ---------------
 Quick start
 ---------------
 
+
 ### Known limits
 ### License
+
+[1]: https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/web/README.md "web readme"
