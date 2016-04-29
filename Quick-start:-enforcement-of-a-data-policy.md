@@ -2,7 +2,7 @@
 
 In order to download a policy, locally to a B2SAFE running instance, it is necessary to authenticate the client and the DPM REST admin interface. This is accomplished through the generation of a temporary token:
 
-    $ curl -u c.cacciari@cineca.it:c\@cc\!\@r\! "https://dpm-eudat.norstore.uio.no:9443/token" > token  
+    $ curl -u <user email>:<password> "https://dpm-eudat.norstore.uio.no:9443/token" > token  
 
 The position of this token is a configuration parameter(tokenFile) in _/opt/eudat/b2safe-dpm-client/conf/config.ini_:  
  
