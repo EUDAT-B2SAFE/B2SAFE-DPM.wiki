@@ -55,7 +55,8 @@ Client: look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/clien
 ---------------
 Quick start
 ---------------
-
+Web server: [definition of the policy](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Quick-start:-definition-of-a-specific-data-policy)
+Client: [enforcement of the policy for the B2SAFE service](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Quick-start:-enforcement-of-a-data-policy)
 
 ### Known limits
 ### License
