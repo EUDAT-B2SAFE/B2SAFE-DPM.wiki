@@ -35,7 +35,7 @@ Then it is possible to download all the policies from the DPM Web DB, which matc
     $ cmd/PolicyManager.py -t -v -T cli -c conf/config.ini -sp conf/policy.template.xsd http  
 
 The client downloads the policies from the host defined in the section _DpmServer_ of the _/opt/eudat/b2safe-dpm-client/conf/config.ini_. The policies are validated against the schema passed as a command line parameter using the option -sp. The schema is stored in _/opt/eudat/b2safe-dpm-client/conf_.  
-The client parse automatically the policies and generate an iRODS rule, which reflects the actions defined in the policies. Therefore, for example, the following policy:  
+The client parse automatically the policies and generate an iRODS rule, which reflects the actions defined in the policies. Therefore, for example, given the following policy:  
 
     <tns:policy xmlns:tns="http://eudat.eu/2013/policy"  
      xmlns:irodsns="http://eudat.eu/2013/iRODS-policy" version="1.0" name="dmp2_replication"   
@@ -61,12 +61,46 @@ The client parse automatically the policies and generate an iRODS rule, which re
                 <tns:target xmlns:tns="http://eudat.eu/2013/policy" id="0">
                     <tns:location xmlns:tns="http://eudat.eu/2013/policy" 
                          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="irodsns:coordinates">
-                        <irodsns:site type="EUDAT">irods1.rm.ingv.it</irodsns:site>
-                        <irodsns:path>/cinecaDMPZone/home/guybrush/datum2.txt</irodsns:path>
+                        <irodsns:site type="EUDAT">test.myhost.net</irodsns:site>
+                        <irodsns:path>/DMPZone/home/guybrush/datum.txt</irodsns:path>
                         <irodsns:resource></irodsns:resource>
                     </tns:location>
                 </tns:target>
             </tns:targets>
         </tns:action>
       </tns:actions>
-    </tns:policy>
+    </tns:policy>  
+
+The client will create the following iRODS rule:  
+
+    replicate {
+        logInfo("DPM Client call to replicate.r");
+        logInfo(Source: *sourceNode);
+        logInfo(Destination: *destRootCollection);
+        logInfo(Destination resource: *destResource);
+        logInfo(Policy id: *policyId);
+        logInfo("Source path: *sourcePath");
+        *recursive = bool("true");
+        *registered = bool("true");
+        *result = EUDATReplication(*sourceNode, *destRootCollection,*registered, *recursive, *response);
+        writeLine("serverLog","Generated replication for policy [*policyId]");
+        writeLine("stdout", "{'policyId':'*policyId', 'result':'*result', 'response':'*response'}");
+    }
+    INPUT *sourceNode="/CINECA01/home/testfile",*destRootCollection="/DMPZone/home/guybrush/datum.txt",*destResource="",*policyId="75603a52-12fc-453e-8590-24714207b3d7"  
+
+And it will execute it via icommand "irule -F", impersonating the author of the policy, who is mapped to a local B2SAFE user thanks to the map file _/opt/eudat/b2safe-dpm-client/conf/usermap.json_:
+
+    {
+     "https://unity.eudat-aai.fz-juelich.de:8443/saml-idp/metadata!https://dpm-eudat.norstore.uio.no/eudat/shibboleth-sp!dc78e5ac-42be-4c7b-a931-87f9c7214a72" : "testuser"  
+    }  
+
+Once executed, the status (success or failure) of the execution is stored in a file like this:
+
+    $ cat output/response.75603a52-12fc-453e-8590-24714207b3d7_1_1_1.json
+    {"response": "/CINECA01/home/testfile::/DMPZone/home/guybrush/datum.txt::registered=true::recursive=true", "policyId": "75603a52-12fc-453e-8590-24714207b3d7", "result": "true"}
+
+Where result "true" means success.  
+At this point it is possible to update the status of the policy execution to the DPM Web DB via the REST interface:
+
+    $ cmd/PolicyManager.py -v -T cli -c conf/config.ini -sp conf/policy.template.xsd update -i 75603a52-12fc-453e-8590-24714207b3d7  
+
