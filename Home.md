@@ -8,52 +8,33 @@ Deployment
 ---------------
 For the Web portal see [this readme][1] file.  
 For the client (DPM agent) [this readme][2] file.  
- 
- follow the next steps:
-- clone the b2safe project as any user, NOT root.  
-    ```
-    $ git clone https://github.com/EUDAT-B2SAFE/B2SAFE-DPM.git
-    ```
-- go to the directory where the packaging files are:
-    ```
-    $ cd B2SAFE-DPM/client/packaging
-    ```
-##### RPM
-
-- create package:
-    ```
-    $ ./create_rpm_package.sh
-    ```
-- login as root and install package:
-    ```
-    $ rpm -ivh /home/irods/rpmbuild/RPMS/noarch/irods-eudat-b2safe-dpm-client_1.0-0.noarch.rpm
-     Preparing...                        ########################################### [100%]
-     1:irods-eudat-b2safe-dpm-client     ########################################### [100%]
-    ```
-##### DEB
-
-- create package:  
-    ```
-    $ ./create_deb_package.sh
-    ```
-- login as root or use sudo to install package:  
-    ```
-    $ sudo dpkg -i  /home/irods/debbuild/irods-eudat-b2safe-dpm-client_1.0-0.deb  
-
-    Selecting previously unselected package irods-eudat-b2safe-dpm-client.
-    (Reading database ... .... files and directories currently installed.)
-    Preparing to unpack .../irods-eudat-b2safe-dpm-client_1.0-0.deb ...
-    Unpacking irods-eudat-b2safe-dpm-client (1.0-0) ...
-    Setting up irods-eudat-b2safe-dpm-client (1.0-0) ...
-    ```  
-
-The package DPM client has been installed in /opt/eudat/b2safe-dpm-client.
 
 ---------------
 Configuration
 ---------------
 Web server: look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/web#deploying-the-dpm).  
-Client: look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/client/README.md#configuration).  
+#### Client  
+The DPM agent can be scheduled periodically relying on the local unix crontab or controlled via iRODS, by using the msiExecCmd iRODS command. 
+The typical install path is a subdirectory under the `/opt/eudat/b2safe-dpm-client` and linked in the `iRODS/service/bin/cmd` directory to point to the scripts.
+
+Such a organization would look something like this:
+```
+ iRODS/server/bin/cmd/runPolicyManager.py -> /opt/eudat/b2safe-dpm-client/cmd/PolicyManager.py 
+   
+ /opt/eudat/b2safe-dpm-client/cmd
+ /opt/eudat/b2safe-dpm-client/conf
+ /opt/eudat/b2safe-dpm-client/output
+ /opt/eudat/b2safe-dpm-client/rules
+ /opt/eudat/b2safe-dpm-client/test
+
+ /var/log/irods
+```
+
+Inside the `/opt/eudat/b2safe-dpm-client/conf` directory are three files:  
+1) `config.ini`: this file holds center specific properties and should be configured for each center.  
+2) `usermap.json`: this file contains the map between the global (EUDAT wide) identity of the user and the local identity on
+the center's B2SAFE instance.  
+3) `credentials.json`: this file contains the user name and password to connect to the policy DB.
 
 ---------------
 Quick start
