@@ -6,8 +6,10 @@ The DPM consists of a web interface for creating and managing the policies. The 
 ---------------
 Deployment
 ---------------
-For the Web portal see [this readme][1] file.
-For the client (DPM agent), follow the next steps:
+For the Web portal see [this readme][1] file.  
+For the client (DPM agent) [this readme][2] file.  
+ 
+ follow the next steps:
 - clone the b2safe project as any user, NOT root.  
     ```
     $ git clone https://github.com/EUDAT-B2SAFE/B2SAFE-DPM.git
@@ -63,3 +65,4 @@ Client: [enforcement of the policy for the B2SAFE service](https://github.com/EU
 ### [License](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/License)
 
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/web/README.md "web readme"
+[2]: https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/client/README.md "agent readme"
