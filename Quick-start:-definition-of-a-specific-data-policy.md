@@ -5,7 +5,7 @@ Creating a policy is done via a web interface. The policies are stored as XML fi
 
 2. If this is your first time accessing the DPM you will be presented with a registration page.
 
-
+![Registration Page](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/develop/web/images/registration.png)
 
 3. Fill in your details. You will see that your username is currently set to a long string returned from the AAI service that identifies you. Note: the password and email address are used for access via the REST API.
 Choose the community you wish to register to and select the role you wish to register as (choose “community manager”). The “community admin” role will allow you to approve or reject other community mangers that belong to your community. Note: choosing “community admin” for this demo will cause your request to be rejected.
