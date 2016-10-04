@@ -1,4 +1,5 @@
 # Definition of a specific data policy  
+Creating a policy is done via a web interface. The policies are stored as XML files in an XML database.
 
 1. Navigate to the DPM test server: https://dpm-eudat.norstore.uio.no/dpm-test. This will redirect you to the AAI site for authentication (if you have not authenticated). You should click 'Authenticate' and confirm the remote service access. You will then be redirected to the page to register for the DPM.
 2. Fill in your details. You will see that your username is currently set to a long string returned from the AAI service that identifies you. Note: the password and email address are used for access via the REST API.
