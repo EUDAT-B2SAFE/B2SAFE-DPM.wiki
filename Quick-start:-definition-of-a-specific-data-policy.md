@@ -15,11 +15,11 @@ From the “Step” field choose the “replicate” option. Choose a date when 
 The policy will act on a “source” and produce a “target”. For the source you should either choose a “persistent identifier” (pid) or a “collection” (as shown). The pid will need to be typed into the text box. The collection is currently configured to be an iRODS collection which is defined by a “hostname” and a “collection path”. Choosing one of the hosts in the hostname will automatically cause the collection path to be filled in. The information on the iRODS systems is obtained from the GOCDB.
 7. Once you have filled in all the fields clicking “submit” will cause the policy (after confirmation) to be stored in the database. You should now see your policy in the “Manage policy” tab.
 8. To access your policies from the command line you will need to contact the DPM administrator for the account (currently the account is the same for all communities). Then you can issue the command to list the policies:
-```
+  ```
   $ curl -u <username>:<password> "https://dpm-eudat.norstore.uio.no/BaseX844/rest/policy"
-```
+  ```
 9. You can access your policy from the command line in the following manner:
-```
+  ```
    $ curl -u <username>:<password> "https://dpm-eudat.norstore.uio.no/BaseX844/rest/policy/policy-<identifier>.xml"
-```
+  ```
 10. Using the XML schema contained in the B2SAFE-DPM git package you can now transform your XML policy into an executable iRODS rule or shell script. If you have iRODS installed you can use the example client command contained in the B2SAFE-DPM/client which downloads the XML policy, transforms it into an iRODS rule, executes the rule and uploads log information to the DPM service. 
