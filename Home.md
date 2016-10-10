@@ -42,7 +42,7 @@ Quick start
 Web server: [definition of the policy](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Quick-start:-definition-of-a-specific-data-policy)  
 Client: [enforcement of the policy for the B2SAFE service](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Quick-start:-enforcement-of-a-data-policy)
 
-### [Known limits](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Known-limits)
+### [Known Issues](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Known-issues)
 ### [License](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/License)
 
 [1]: https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/master/web/README.md "web readme"
