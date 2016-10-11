@@ -25,7 +25,7 @@ Configuration
 #### Web UI
 Look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/web#deploying-the-dpm).  
 #### XML DB
-The basic configuration is explained in [here][5]. Moreover a specific DPM configuration is described in [DPM specific configuration of the XML DB](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/)
+The basic configuration is explained in [here][5]. Moreover a specific DPM configuration is described in [DPM specific configuration of the XML DB](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/XML-DB-configuration)
 #### Client  
 The DPM agent can be scheduled periodically relying on the local unix crontab or controlled via iRODS, by using the msiExecCmd iRODS command. 
 The typical install path is a subdirectory under the `/opt/eudat/b2safe-dpm-client` and linked in the `iRODS/service/bin/cmd` directory to point to the scripts.
