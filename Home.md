@@ -4,7 +4,7 @@ The Data Policy Manager (DPM) tool is a software developed within the [EUDAT pro
 The DPM consists of a central service, composed by a web UI and a [XML DB][3], and distribuited agents, implemented through a set of python scripts. The policies are defined in an [abstract language](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/schema). Client scripts exist that allow users to download the policies and transform them into [executable workflows](https://github.com/EUDAT-B2SAFE/B2SAFE-core/wiki/Workflows). Currently the available client is an bridge with the [B2SAFE service](https://eudat.eu/services/b2safe). The service provides a [RESTful API][4] to download policies. You can upload a log history of the execution of your policy for audit purposes later.
 <img src="https://raw.githubusercontent.com/wiki/EUDAT-B2SAFE/B2SAFE-DPM/images/DPM_architecture2.png" width="800">
 
-The above picture shows the architecture of the Data Policy Manager.
+The above picture shows the architecture of the Data Policy Manager. The web UI authentication is based on the [Shibboleth][6] protocol and it relies on the [B2ACCESS service](https://eudat.eu/services/b2access), while the authentication with the XML DB and the agent is based on username/password.
 
 #### Roles
 **community manager**: the responsible of the data of a community. He defines the policies for his community's data sets and checks their life cycle.  
@@ -55,6 +55,11 @@ Quick start
 Web server: [definition of the policy](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Quick-start:-definition-of-a-specific-data-policy)  
 Client: [enforcement of the policy for the B2SAFE service](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Quick-start:-enforcement-of-a-data-policy)
 
+---------------
+Usage
+---------------
+Client: [typical usage pattern](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Client-typical-usage)
+
 ### [Known Issues](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/Known-issues)
 ### [License](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/License)
 
@@ -63,3 +68,4 @@ Client: [enforcement of the policy for the B2SAFE service](https://github.com/EU
 [3]: http://basex.org "BaseX"
 [4]: http://docs.basex.org/wiki/REST "BaseX REST API"
 [5]: http://docs.basex.org/wiki/Web_Application
+[6]: https://shibboleth.net "Shibboleth"
