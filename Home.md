@@ -23,7 +23,7 @@ For the client (DPM agent) [this readme][2] file.
 Configuration
 ---------------
 #### Web UI
-Look [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/web#deploying-the-dpm).  
+The Web UI is described [here](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/tree/master/web#deploying-the-dpm).  
 #### XML DB
 The basic configuration is explained in [here][5]. Moreover a specific DPM configuration is described in [DPM specific configuration of the XML DB](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/wiki/XML-DB-configuration).
 #### Client  
