@@ -1,7 +1,7 @@
 # Definition of a specific data policy  
 Creating a policy is done via a web interface. The policies are stored as XML files in an XML database. The steps below describe how to create a policy.
 
-1. Navigate to the DPM server: https://dpm-eudat.norstore.uio.no/dpm-test5. The site is shibboleth-protected and you will be redirected to the AAI site if you have not already authenticated. You should click 'Authenticate' and confirm the remote service access. You will then be redirected back to the DPM site.
+1. Navigate to the [DPM server](https://dpm-eudat.norstore.uio.no/dpm-test5). The site is shibboleth-protected and you will be redirected to the AAI site if you have not already authenticated. You should click 'Authenticate' and confirm the remote service access. You will then be redirected back to the DPM site.
 2. If this is your first time accessing the DPM you will be presented with a registration page shown below.
 ![Registration Page](https://github.com/EUDAT-B2SAFE/B2SAFE-DPM/blob/develop/web/images/registration.png)
 3. Fill in your details. You will see that your username is currently set to a long string returned from the AAI service that identifies you. Choose the community you wish to register to and select the role you wish to register as (choose “community manager”). The “community admin” role will allow you to approve or reject other community managers that belong to your community. Note: choosing “community admin” for this demo will cause your request to be rejected.
